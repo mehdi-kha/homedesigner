@@ -519,8 +519,15 @@ const builders = {
     const { w, h } = D(o);
     const g = new THREE.Group();
     const baseM = mat(o.baseColor ?? '#4a2f1d', { roughness: 0.5 });
-    const shadeM = new THREE.MeshStandardMaterial({ color: o.color ?? '#f2ebdd', emissive: '#ffd9a8', emissiveIntensity: 0.35, roughness: 0.6 });
-    if (o.shape === 'drum') {
+    const shadeM = new THREE.MeshStandardMaterial({ color: o.color ?? '#f2ebdd', emissive: o.glow ?? '#ffd9a8',
+      emissiveIntensity: o.glowIntensity ?? 0.35, roughness: o.material?.roughness ?? 0.6 });
+    if (o.shape === 'globe') {
+      // globe lumineux posé sur un petit socle
+      const r = w / 2;
+      g.add(cyl(r * 0.45, r * 0.55, Math.max(2, h - 2 * r), baseM, 0, 0, 0, 24));
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), shadeM);
+      ball.position.y = h - r; g.add(ball);
+    } else if (o.shape === 'drum') {
       const sh = h * 0.4;
       g.add(cyl(w * 0.12, w * 0.18, h - sh, baseM));
       const s = cyl(w / 2, w / 2, sh, shadeM, 0, h - sh, 0, 32); s.material = shadeM; g.add(s);
@@ -530,7 +537,7 @@ const builders = {
       const dome = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shadeM);
       dome.position.y = h - r; dome.castShadow = true; g.add(dome);
     }
-    const light = new THREE.PointLight('#ffd6a0', o.light ?? 0.5, 250, 2);
+    const light = new THREE.PointLight(o.lightColor ?? '#ffd6a0', o.light ?? 0.5, 250, 2);
     light.position.y = h * 0.8; g.add(light);
     return { body: g, anchorY: h };
   },
@@ -640,6 +647,19 @@ const builders = {
     tex.repeat.set(w / 4, h / 4);
     const m = new THREE.MeshStandardMaterial({ color: o.color, map: tex, roughness: 0.6 });
     g.add(box(w, h, d, m));
+    if (o.accessories) {
+      const hookM = mat('#111', { roughness: 0.4, metalness: 0.4 });
+      const clear = new THREE.MeshStandardMaterial({ color: '#e9f0f2', transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false });
+      for (let i = 0; i < 3; i++) {
+        const bin = box(w * 0.22, h * 0.14, 8, clear, -w / 2 + w * 0.16, h * (0.1 + i * 0.3), d / 2 + 4);
+        g.add(bin);
+      }
+      for (const [hx, hy] of [[0.15, 0.75], [0.35, 0.75], [0.05, 0.4], [0.25, 0.4], [0.4, 0.4]]) {
+        const hook = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.35, 6, 10, Math.PI), hookM);
+        hook.rotation.z = Math.PI; hook.position.set(w * hx, h * hy, d / 2 + 1.8); g.add(hook);
+        g.add(box(0.7, 0.7, 3, hookM, w * hx + 1.6, h * hy, d / 2 + 1.5));
+      }
+    }
     return { body: g, anchorY: h };
   },
 
@@ -699,7 +719,17 @@ function artTexture(o) {
   x.fillStyle = x.strokeStyle = o.artColor ?? '#5a3a26';
   let seed = [...(o.id ?? 'a')].reduce((s, ch) => s + ch.charCodeAt(0), 0);
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  if (o.art === 'sunset') {
+  if (o.art === 'text') {
+    x.fillStyle = o.artColor ?? '#161616';
+    const lines = String(o.artText ?? 'Keep it simple').split(/\s+/);
+    const fs = Math.min(W * 0.2, H * 0.6 / lines.length);
+    x.font = `800 ${fs}px Helvetica, Arial, sans-serif`;
+    lines.forEach((l, i) => x.fillText(l, W * 0.1, H * 0.12 + fs * (i + 1)));
+  } else if (o.art === 'sun') {
+    x.fillStyle = o.artColor ?? '#e2631c';
+    x.beginPath(); x.arc(W * 0.5, H * 0.45, W * 0.3, 0, Math.PI * 2); x.fill();
+    x.fillStyle = o.accentColor ?? '#f3a21b'; x.fillRect(W * 0.2, H * 0.45, W * 0.6, H * 0.03);
+  } else if (o.art === 'sunset') {
     const grad = x.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, '#5a1f2b'); grad.addColorStop(0.45, '#c8452c'); grad.addColorStop(0.75, '#f0a040'); grad.addColorStop(1, '#2a1a1a');
     x.fillStyle = grad; x.fillRect(0, 0, W, H);
@@ -766,6 +796,23 @@ function rugTexture(o) {
         yy === 0 ? x.moveTo(xx, yy) : x.lineTo(xx, yy);
       }
       x.stroke();
+    }
+  } else if (o.pattern === 'checker') {
+    const n = o.cells ?? 7, cw = W / n;
+    x.fillStyle = o.patternColor ?? '#1d1d1d';
+    for (let r = 0; r * cw < H; r++) for (let k = 0; k < n; k++) if ((r + k) % 2) {
+      // bords légèrement irréguliers (tissé main)
+      x.beginPath();
+      x.moveTo(k * cw + 2, r * cw + 3); x.lineTo((k + 1) * cw - 3, r * cw + 1); x.lineTo((k + 1) * cw - 1, (r + 1) * cw - 2); x.lineTo(k * cw + 1, (r + 1) * cw - 1);
+      x.fill();
+    }
+  } else if (o.pattern === 'berber') {
+    x.strokeStyle = o.patternColor ?? '#1d1d1d'; x.lineWidth = 4;
+    const rnd = seeded(o.id);
+    for (let i = 0; i < 10; i++) {
+      const cx = W * (0.15 + 0.7 * rnd()), cy = H * (0.1 + 0.8 * rnd()), sz = W * (0.04 + 0.05 * rnd());
+      x.beginPath(); x.moveTo(cx, cy - sz); x.lineTo(cx + sz, cy); x.lineTo(cx, cy + sz); x.lineTo(cx - sz, cy); x.closePath(); x.stroke();
+      x.beginPath(); x.moveTo(cx - sz * 2, cy + sz * 1.8); x.lineTo(cx + sz * 2, cy + sz * 1.3); x.stroke();
     }
   } else if (o.pattern === 'maze') {
     x.fillStyle = o.patternColor ?? '#6b3a26';

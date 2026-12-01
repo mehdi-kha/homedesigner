@@ -116,6 +116,8 @@ Si le chargement échoue, la primitive est conservée et une erreur s'affiche.
 - Pas de peinture, pas de cloisons.
 - Pas d'applique murale.
 - Pas de lumières dans les cases du Kallax (lampe posée dessus OK).
-- Pas d'orange ni de rouille dans la déco.
-- Cadres de couleur cohérente (pas de bleu ni de vert).
+- Direction artistique : moodboard Miro « Le bureau » (board Maison Vienne) — orange brûlé, olive, ambre, noir ;
+  métal noir, lampes champignon / globe, affiches en cadres noirs, beaucoup de plantes, tapis damier.
+- Cadres noirs.
+- Mur gauche (Kallax) perçable ; mur droit (bureau) non perçable : uniquement de la déco légère (adhésif).
 - Ambiance geek (figurines).
