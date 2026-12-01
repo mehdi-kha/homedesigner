@@ -5,6 +5,7 @@ import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildObject, objectTypes } from './objects.js';
 import { buildRoom, V, label } from './room.js';
 import './furniture.js'; // types canapé, lit, cuisine… (pièces de l'appartement)
+import { ensureFresh } from './fresh.js';
 
 const CM = 0.01; // scene.json est en cm, three.js travaille en mètres
 const $ = (s) => document.querySelector(s);
@@ -68,6 +69,7 @@ let version = null;  // version affichée
 init().catch((e) => showError(e.message));
 
 async function init() {
+  if (await ensureFresh()) return; // code périmé après un déploiement : rechargement
   const res = await fetch('scene.json', { cache: 'no-store' });
   const txt = await res.text();
   try {

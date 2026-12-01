@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildObject, objectTypes, mat } from './objects.js';
 import './furniture.js';
+import { ensureFresh } from './fresh.js';
 
 const CM = 0.01;
 const OFFICE_Z = 456; // z_appart = 456 - z_bureau
@@ -105,6 +106,7 @@ let selected = null, selBox = null, tween = null;
 init().catch((e) => showError(e.message));
 
 async function init() {
+  if (await ensureFresh()) return; // code périmé après un déploiement : rechargement
   const res = await fetch('scene.json', { cache: 'no-store' });
   const txt = await res.text();
   try { data = JSON.parse(txt); } catch (e) { throw new Error(`scene.json invalide : ${e.message}`); }
