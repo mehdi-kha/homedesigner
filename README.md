@@ -99,6 +99,29 @@ Déplacer le parent déplace tout ce qui est posé dessus.
 
 En cas d'erreur (JSON invalide, type inconnu, parent introuvable), un bandeau rouge s'affiche avec la ligne fautive.
 
+## Appartement (`apartment`)
+
+Page [`appart.html`](appart.html) (bouton 🏠 Appart) : plan vide de tout l'appartement, en 3D et en plan, avec la surface de chaque pièce (⚠ = à mesurer).
+
+Repère : **x** vers l'est (0 = mur ouest du bureau), **z** de la façade vers l'entrée (0 = coin ouest de la porte-fenêtre du bureau).
+Le bureau y garde ses mesures : même x, `z_bureau = 456 - z`.
+
+- `rooms` : `id`, `label`, `polygon` (`[[x, z], …]`), `floor` (couleur), `outdoor`, `toMeasure`.
+- `walls` : `from`, `to`, `exterior` (épaisseur `exteriorThickness`), `height` (ex. garde-corps 100), `openings`
+  (`offset` depuis `from`, `width`, `height`, `sill`, `kind`: `door` | `window`, `leaves`).
+- `rooms[].view` (optionnel) : direction de la caméra `[dx, dz]` quand la pièce est ouverte seule.
+
+**Meubles des autres pièces** : dans les `versions`, comme les objets du bureau, avec `"room": "<id de pièce>"`
+et une position dans le repère appartement (`rotation` : `0` face vers l'entrée/sud, `90` est, `180` loggia/nord, `-90` ouest).
+Un objet posé (`parent`) hérite de la pièce de son parent. Les objets sans `room` restent ceux du bureau.
+Si une version n'a aucun objet pour une pièce, l'appartement montre celle de la première version (état actuel).
+
+Navigation : toucher une pièce (ou son étiquette) l'ouvre seule (`?piece=chambre`) ; ← revient à l'appartement.
+Types en plus (`src/furniture.js`) : `sofa`, `bed`, `wardrobe` (`mirror`, `grid`), `cabinet` (`rows` : `d` tiroir, `D` porte,
+`f` abattant, `o` niche), `table` (`clothColor`), `diningChair` (`folding`), `tv`, `appliance` (`kind` : `fridge` | `washer` |
+`oven` | `dishwasher`), `counter` (`sink`, `hob`), `hood`, `bathtub`, `toilet`, `washbasin` (`cabinet`), `towelRadiator`,
+`mirror` (`shape`), `dryingRack`, `tree`.
+
 ## Ajouter un modèle `.glb`
 
 1. Dans Blender : modéliser à l'échelle réelle (mètres), face avant vers **-Y** de Blender,

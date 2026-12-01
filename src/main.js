@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildObject, objectTypes } from './objects.js';
 import { buildRoom, V, label } from './room.js';
+import './furniture.js'; // types canapé, lit, cuisine… (pièces de l'appartement)
 
 const CM = 0.01; // scene.json est en cm, three.js travaille en mètres
 const $ = (s) => document.querySelector(s);
@@ -107,18 +108,25 @@ function validate(d) {
     vids.add(v.id);
     const where = versions.length > 1 ? `[${v.label ?? v.id}] ` : '';
     const ids = new Set();
-    for (const o of v.objects ?? []) {
+    for (const o of officeObjects(v)) {
       if (!o.id) showError(`${where}Objet sans "id" : ${JSON.stringify(o).slice(0, 80)}`);
       if (ids.has(o.id)) showError(`${where}id en double : "${o.id}"`);
       ids.add(o.id);
       if (!objectTypes.includes(o.type)) showError(`${where}"${o.id}" : type inconnu "${o.type}". Types possibles : ${objectTypes.join(', ')}`);
     }
-    for (const o of v.objects ?? []) if (o.parent && !ids.has(o.parent)) showError(`${where}"${o.id}" : parent "${o.parent}" introuvable`);
+    for (const o of officeObjects(v)) if (o.parent && !ids.has(o.parent)) showError(`${where}"${o.id}" : parent "${o.parent}" introuvable`);
   }
 }
 
 // ---------- versions (calques) d'une pièce : "versions": [{ "id", "label", "objects": [...] }]
 // Ancien format accepté : "objects" à la racine = une seule version.
+// Les objets avec "room" (autre que "bureau") appartiennent aux autres pièces de l'appartement (appart.html).
+function officeObjects(v) {
+  const list = v.objects ?? [], byId = new Map(list.map((o) => [o.id, o]));
+  const roomOf = (o, depth = 0) => (o.room ?? (o.parent && byId.has(o.parent) && depth < 20 ? roomOf(byId.get(o.parent), depth + 1) : 'bureau'));
+  return list.filter((o) => roomOf(o) === 'bureau'); // un objet posé hérite de la pièce de son parent
+}
+
 function readVersions(d) {
   if (Array.isArray(d.versions) && d.versions.length) return d.versions.map((v, i) => ({ ...v, id: v.id ?? `v${i + 1}` }));
   return d.objects ? [{ id: 'scene', label: 'Scène', objects: d.objects }] : [];
@@ -146,7 +154,7 @@ function showVersion(v, remember = true) {
   if (!v) return;
   clearObjects();
   version = v;
-  buildObjects(v.objects ?? []);
+  buildObjects(officeObjects(v));
   world.updateMatrixWorld(true);
   buildProjections();
   updateDeskLabel();
@@ -172,7 +180,7 @@ function buildVersionsMenu() {
     row.className = 'version-row';
     const b = document.createElement('button');
     b.className = v === version ? 'current' : '';
-    b.innerHTML = `${esc(versionLabel(v))}<small>${(v.objects ?? []).length} objets${v.notes ? ' · ' + esc(v.notes) : ''}</small>`;
+    b.innerHTML = `${esc(versionLabel(v))}<small>${officeObjects(v).length} objets${v.notes ? ' · ' + esc(v.notes) : ''}</small>`;
     b.onclick = () => { $('#versions').hidden = true; showVersion(v); };
     const r = document.createElement('button');
     r.className = 'rename'; r.setAttribute('aria-label', 'Renommer'); r.textContent = '✏️';

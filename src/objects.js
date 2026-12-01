@@ -849,3 +849,11 @@ export function buildObject(o) {
   return b(o);
 }
 export const objectTypes = Object.keys(builders);
+
+// Types ajoutés par d'autres modules (ex. furniture.js : canapé, lit, cuisine, sanitaires…).
+export function registerTypes(more) {
+  for (const [k, f] of Object.entries(more)) {
+    builders[k] = f;
+    if (!objectTypes.includes(k)) objectTypes.push(k);
+  }
+}
