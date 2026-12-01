@@ -17,6 +17,7 @@ Visualiseur 3D de mon bureau (three.js, site statique, GitHub Pages).
 | Assis / Debout | Bascule la hauteur du bureau (`heights`), tout ce qui est posé dessus suit. |
 | Déco | Affiche / masque les objets `"category": "deco"`. |
 | Badge VR | Vert si la zone VR est libre, rouge + liste des objets qui empiètent. |
+| Version | Passe d'une version de la pièce à l'autre (badge en haut à gauche). ✏️ renomme sur cet appareil. |
 
 Toucher un objet affiche label, dimensions, position, notes et champs « À MESURER ».
 
@@ -36,6 +37,22 @@ Ouvertures (`openings`) : `wall` = `back` | `right` | `left` | `window`, `offset
 le mur du fond (murs gauche/droit) ou depuis le côté gauche (mur du fond / mur en biais), `width`, `height`,
 `sill` (allège), `swing: "in"` dessine le débattement, `hinge: "start" | "end"`, `leaves: 2` pour une porte-fenêtre double.
 
+### Versions (calques)
+
+Une pièce peut avoir plusieurs versions, chacune avec sa propre liste d'objets :
+
+```json
+"versions": [
+  { "id": "actuel",    "label": "État actuel",         "notes": "Photos du 1er décembre 2026", "objects": [ … ] },
+  { "id": "direction", "label": "Direction moodboard", "notes": "Noyer, crème, lumière chaude", "objects": [ … ] }
+]
+```
+
+- Renommer pour tout le monde : changer `label`. Le bouton ✏️ ne renomme que sur l'appareil.
+- Lien direct vers une version : `?v=direction`. La dernière version ouverte est mémorisée.
+- Pièce, ouvertures, points de vue et zone VR sont communs à toutes les versions.
+- Ancien format (`"objects"` à la racine) toujours accepté : une seule version.
+
 ### Objet
 ```json
 {
@@ -52,6 +69,7 @@ le mur du fond (murs gauche/droit) ou depuis le côté gauche (mur du fond / mur
   "vrIgnore": true,               // optionnel : ignoré par le test de la zone VR
   "toMeasure": ["dims"],          // optionnel : affiché « À MESURER »
   "parent": "bureau",             // optionnel : posé sur un autre objet
+  "tilt": 8,                       // optionnel : penché en arrière de N degrés (appuyé au mur)
   "model": "models/kallax.glb"    // optionnel : remplace la primitive
 }
 ```
@@ -60,7 +78,14 @@ le mur du fond (murs gauche/droit) ou depuis le côté gauche (mur du fond / mur
 `kallax` (`grid`), `desk` (`heights`, `mode`, `legColor`), `chair` (`seatHeight`), `monitor`, `monitorArm`,
 `laptop` (`screenAngle`), `amp` (`grilleColor`), `projector`, `projection` (`source` = id du projecteur),
 `plant` (`potDiameter`, `potHeight`, `potColor`), `shelf` (`levels`), `wallShelves` (`levels`), `guitar`,
-`pendant`, `rug`, `frame` (`posterColor`), `pegboard`, `printer`.
+`pendant` (`shape: "lantern"` = lanterne papier), `rug`, `frame` (`posterColor`, `art`: `arches` | `blobs` | `lines`, `artColor`),
+`pegboard`, `printer`, `ladderShelf` (`levels`, `frameColor`), `lamp` (`shape`: `mushroom` | `drum`, `baseColor`),
+`vase` (vase + tiges séchées : `potColor`, `potHeight`, `potDiameter`), `curtain` (voilage plissé, `material.opacity`),
+`books` (rangée de livres), `synth` (clavier MIDI, `keys`, `upright`), `gigBag` (`accentColor`), `trailingPlant` (pothos : `trail`, `vines`, `overhang`),
+`sculpture` (`style`: `wire` | `lowpoly`), `deskLamp`, `printer3d` (imprimante 3D ouverte), `laserPrinter`, `bag` (`style`: `plastic` | `paper`).
+Options en plus : `kallax.fill` (une chaîne par rangée, du haut : `b` livres, `k` boîte tissu `binColor`, `d` objets, `.` vide),
+`guitar.stand` (sur stand au sol), `pendant.shape` (`lantern` | `bulb`), `rug.pattern` (`waves` | `maze`, `patternColor`),
+`frame.art` (`arches` | `blobs` | `lines` | `sunset`).
 Matériau optionnel : `"material": { "roughness": 0.5, "metalness": 0, "opacity": 0.8 }`.
 
 **Objets posés (`parent`)** : la position est relative au **dessus** du parent, dans son repère :
@@ -68,6 +93,7 @@ Matériau optionnel : `"material": { "roughness": 0.5, "metalness": 0, "opacity"
 Déplacer le parent déplace tout ce qui est posé dessus.
 
 **Zone VR** (`vrZone`) : `x`, `z` (centre), `w`, `d`, `rotation`. Test d'emprise au sol (boîtes englobantes).
+`vrIgnore` marche aussi sur un objet posé (ex. feuillage qui dépasse d'un meuble).
 
 **Points de vue** (`viewpoints`) : `position` (y = hauteur des yeux : ~160 debout, ~120 assis) et `target`.
 

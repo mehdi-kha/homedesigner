@@ -19,6 +19,8 @@
 <body>
   <div id="viewport"></div>
 
+  <button id="version-badge" class="version-badge" hidden></button>
+
   <div id="hud">
     <button id="vr-badge" class="badge" hidden>VR</button>
   </div>
@@ -37,7 +39,15 @@
     <div id="views-list" class="list"></div>
   </section>
 
+  <section id="versions" class="sheet" hidden>
+    <button class="sheet-close" aria-label="Fermer">✕</button>
+    <h2>Versions de la pièce</h2>
+    <div class="sub">Chaque version est un jeu d'objets dans scene.json (« versions »). ✏️ renomme sur cet appareil.</div>
+    <div id="versions-list" class="list"></div>
+  </section>
+
   <nav id="bar">
+    <button data-action="versions" hidden><span>🗂</span>Version</button>
     <button data-action="orbit" class="active"><span>🧊</span>3D</button>
     <button data-action="top"><span>📐</span>Plan</button>
     <button data-action="views"><span>👁</span>Vues</button>

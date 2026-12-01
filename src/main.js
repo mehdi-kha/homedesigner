@@ -60,6 +60,8 @@ let selected = null;
 let selBox = null;
 let vr = null;
 let tween = null;
+let versions = [];   // [{ id, label, objects }]
+let version = null;  // version affichée
 
 // ---------- chargement
 init().catch((e) => showError(e.message));
@@ -79,37 +81,115 @@ async function init() {
     }
     throw new Error(`scene.json invalide : ${e.message}${where}`);
   }
+  versions = readVersions(data);
   validate(data);
   buildLights();
   room = buildRoom(data.room);
   world.add(room.group);
   const c = room.corners;
   roomCenter = V(c.W / 2, Math.max(c.left, c.right) / 2).multiplyScalar(CM);
-  buildObjects();
   buildVRZone();
-  world.updateMatrixWorld(true);
-  buildProjections();
   buildViewsMenu();
-  updateDeskLabel();
-  applyVisibility();
+  showVersion(pickInitialVersion(), false);
   setMode('orbit', false);
   $('#loading').remove();
   onResize();
   renderer.setAnimationLoop(loop);
-  window.viewer = { THREE, scene, world, objs, room, get vr() { return vr; }, setMode }; // debug console
+  window.viewer = { THREE, scene, world, objs, room, get vr() { return vr; }, setMode, showVersion, get version() { return version; } }; // debug console
 }
 
 function validate(d) {
   if (!d.room) throw new Error('scene.json : section "room" manquante');
-  const ids = new Set();
-  for (const o of d.objects ?? []) {
-    if (!o.id) showError(`Objet sans "id" : ${JSON.stringify(o).slice(0, 80)}`);
-    if (ids.has(o.id)) showError(`id en double : "${o.id}"`);
-    ids.add(o.id);
-    if (!objectTypes.includes(o.type)) showError(`"${o.id}" : type inconnu "${o.type}". Types possibles : ${objectTypes.join(', ')}`);
+  if (!versions.length) throw new Error('scene.json : aucune version (ajouter "versions": [{ "id", "label", "objects" }])');
+  const vids = new Set();
+  for (const v of versions) {
+    if (vids.has(v.id)) showError(`version en double : "${v.id}"`);
+    vids.add(v.id);
+    const where = versions.length > 1 ? `[${v.label ?? v.id}] ` : '';
+    const ids = new Set();
+    for (const o of v.objects ?? []) {
+      if (!o.id) showError(`${where}Objet sans "id" : ${JSON.stringify(o).slice(0, 80)}`);
+      if (ids.has(o.id)) showError(`${where}id en double : "${o.id}"`);
+      ids.add(o.id);
+      if (!objectTypes.includes(o.type)) showError(`${where}"${o.id}" : type inconnu "${o.type}". Types possibles : ${objectTypes.join(', ')}`);
+    }
+    for (const o of v.objects ?? []) if (o.parent && !ids.has(o.parent)) showError(`${where}"${o.id}" : parent "${o.parent}" introuvable`);
   }
-  for (const o of d.objects ?? []) if (o.parent && !ids.has(o.parent)) showError(`"${o.id}" : parent "${o.parent}" introuvable`);
 }
+
+// ---------- versions (calques) d'une pièce : "versions": [{ "id", "label", "objects": [...] }]
+// Ancien format accepté : "objects" à la racine = une seule version.
+function readVersions(d) {
+  if (Array.isArray(d.versions) && d.versions.length) return d.versions.map((v, i) => ({ ...v, id: v.id ?? `v${i + 1}` }));
+  return d.objects ? [{ id: 'scene', label: 'Scène', objects: d.objects }] : [];
+}
+const LABELS_KEY = 'homedesigner.versionLabels';
+function localLabels() { try { return JSON.parse(localStorage.getItem(LABELS_KEY)) ?? {}; } catch { return {}; } }
+function versionLabel(v) { return localLabels()[v.id] ?? v.label ?? v.id; }
+
+function pickInitialVersion() {
+  const want = new URLSearchParams(location.search).get('v') ?? localStorage.getItem('homedesigner.version');
+  return versions.find((v) => v.id === want) ?? versions[0];
+}
+
+function clearObjects() {
+  select(null);
+  for (const e of objs.values()) {
+    if (!e.o.parent) e.root.removeFromParent();
+    e.beams?.removeFromParent();
+  }
+  objs.clear();
+}
+
+function showVersion(v, remember = true) {
+  if (typeof v === 'string') v = versions.find((x) => x.id === v);
+  if (!v) return;
+  clearObjects();
+  version = v;
+  buildObjects(v.objects ?? []);
+  world.updateMatrixWorld(true);
+  buildProjections();
+  updateDeskLabel();
+  applyVisibility();
+  if (mode === 'top') refreshPlanView();
+  $('#version-badge').textContent = versionLabel(v);
+  $('#version-badge').hidden = versions.length < 2;
+  $('#bar [data-action="versions"]').hidden = versions.length < 2;
+  if (remember) {
+    localStorage.setItem('homedesigner.version', v.id);
+    const url = new URL(location.href);
+    url.searchParams.set('v', v.id);
+    history.replaceState(null, '', url);
+  }
+  buildVersionsMenu();
+}
+
+function buildVersionsMenu() {
+  const list = $('#versions-list');
+  list.innerHTML = '';
+  for (const v of versions) {
+    const row = document.createElement('div');
+    row.className = 'version-row';
+    const b = document.createElement('button');
+    b.className = v === version ? 'current' : '';
+    b.innerHTML = `${esc(versionLabel(v))}<small>${(v.objects ?? []).length} objets${v.notes ? ' · ' + esc(v.notes) : ''}</small>`;
+    b.onclick = () => { $('#versions').hidden = true; showVersion(v); };
+    const r = document.createElement('button');
+    r.className = 'rename'; r.setAttribute('aria-label', 'Renommer'); r.textContent = '✏️';
+    r.onclick = () => {
+      const name = prompt(`Nouveau nom pour « ${versionLabel(v)} »\n(enregistré sur cet appareil ; pour tout le monde, changer "label" dans scene.json)`, versionLabel(v));
+      if (name == null) return;
+      const all = localLabels();
+      if (name.trim() && name.trim() !== v.label) all[v.id] = name.trim(); else delete all[v.id];
+      localStorage.setItem(LABELS_KEY, JSON.stringify(all));
+      if (v === version) $('#version-badge').textContent = versionLabel(v);
+      buildVersionsMenu();
+    };
+    row.append(b, r);
+    list.appendChild(row);
+  }
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
 function buildLights() {
   const hemi = new THREE.HemisphereLight('#ffffff', '#b9b1a5', 1.6);
@@ -132,8 +212,7 @@ function roomCenterGuess() {
 }
 
 // ---------- objets
-function buildObjects() {
-  const list = data.objects ?? [];
+function buildObjects(list) {
   const pending = list.filter((o) => objectTypes.includes(o.type));
   // ordre : parents avant enfants
   let guard = 0;
@@ -165,6 +244,7 @@ function addObject(o) {
     world.add(root);
   }
   root.rotation.y = rad(o.rotation ?? 0);
+  if (o.tilt) { root.rotation.order = 'YXZ'; root.rotation.x = -rad(o.tilt); } // penché en arrière (appuyé au mur)
 
   const entry = { o, root, anchor, body: built.body, setHeight: built.setHeight, lens: built.lens };
   objs.set(o.id, entry);
@@ -307,6 +387,9 @@ function checkVR() {
     e.root.updateWorldMatrix(true, true);
     e.root.traverseVisible((m) => {
       if (!m.isMesh || !m.geometry) return;
+      // un objet posé dessus peut aussi être ignoré (ex. feuillage souple qui dépasse)
+      let owner = m; while (owner && !owner.userData.objId) owner = owner.parent;
+      if (owner && owner !== e.root && objs.get(owner.userData.objId)?.o.vrIgnore) return;
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const b = m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld));
       box.union(b);
@@ -569,7 +652,8 @@ $('#bar').addEventListener('click', (e) => {
   const a = b.dataset.action;
   if (a === 'orbit') setMode('orbit');
   else if (a === 'top') setMode('top');
-  else if (a === 'views') { $('#sheet').hidden = true; $('#views').hidden = !$('#views').hidden; }
+  else if (a === 'views') { $('#sheet').hidden = true; $('#versions').hidden = true; $('#views').hidden = !$('#views').hidden; }
+  else if (a === 'versions') { $('#sheet').hidden = true; $('#views').hidden = true; $('#versions').hidden = !$('#versions').hidden; }
   else if (a === 'desk') {
     for (const d of desks()) {
       d.o.mode = d.o.mode === 'standing' ? 'sitting' : 'standing';
@@ -588,6 +672,7 @@ document.querySelectorAll('.sheet-close').forEach((b) => b.addEventListener('cli
   b.closest('.sheet').hidden = true;
   if (b.closest('#sheet')) select(null);
 }));
+$('#version-badge').addEventListener('click', () => { $('#sheet').hidden = true; $('#views').hidden = true; $('#versions').hidden = false; });
 $('#vr-badge').addEventListener('click', () => {
   if (!vr) return;
   const list = vr.intruders.map((e) => `• ${e.o.label ?? e.o.id}`).join('\n');
