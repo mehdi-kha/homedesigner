@@ -2,6 +2,7 @@
 // Repère local : x = largeur (face avant), z = profondeur avec la FACE AVANT vers +z, y = hauteur depuis la base.
 import * as THREE from 'three';
 import { mat, registerTypes } from './objects.js';
+import { floorMaterial } from './floors.js';
 
 const D = (o, w = 50, d = 50, h = 50) => ({ w: o.dims?.w ?? w, d: o.dims?.d ?? d, h: o.dims?.h ?? h });
 
@@ -41,8 +42,18 @@ const types = {
     g.add(box(w, sh - 14, d, m, 0, 2));
     const n = o.seats ?? 3, cw = (w - 2 * arm) / n;
     for (let i = 0; i < n; i++) g.add(box(cw - 1.5, 14, d - back - 2, m, -w / 2 + arm + cw * (i + 0.5), sh - 14, back / 2));
-    g.add(box(w, h - 2, back, m, 0, 2, -d / 2 + back / 2));
-    if (arm) for (const s of [-1, 1]) g.add(box(arm, sh + 14, d, m, s * (w / 2 - arm / 2), 2));
+    g.add(box(w, h * 0.72, back, m, 0, 2, -d / 2 + back / 2));
+    // coussins de dossier (un par place), légèrement inclinés
+    for (let i = 0; i < n; i++) {
+      const c = box(cw - 3, h - sh - 2, 14, m, -w / 2 + arm + cw * (i + 0.5), sh, -d / 2 + back + 5);
+      c.rotation.x = -0.12; g.add(c);
+    }
+    if (arm) for (const s of [-1, 1]) {
+      const x = s * (w / 2 - arm / 2);
+      g.add(box(arm, sh + 6, d, m, x, 2));
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(arm / 2, arm / 2, d, 20), m);
+      top.rotation.x = Math.PI / 2; top.position.set(x, sh + 8, 0); top.castShadow = true; g.add(top);
+    }
     if (o.legColor) legs4(g, w, d, 2, 4, dark(o.legColor), 6);
     return { body: g, anchorY: sh };
   },
@@ -190,6 +201,9 @@ const types = {
       g.add(box(w - 4, 60, 0.8, dark('#111'), 0, y0, z));
       g.add(box(w - 4, 38, 0.8, dark('#111'), 0, y0 + 62, z));
       g.add(box(w - 12, 1.5, 3, chrome(), 0, y0 + 52, z + 1));
+      g.add(box(w - 1, 0.6, 0.6, dark('#c9c6c0'), 0, y0 / 2, z));            // 2 tiroirs sous le four
+      g.add(box(w - 1, 0.6, 0.6, dark('#c9c6c0'), 0, y0 + 102, z));          // porte haute au-dessus du micro-ondes
+      g.add(box(w - 2, 8, 0.6, dark('#d7d4ce'), 0, 0, z - 3));               // socle
     } else if (kind === 'dishwasher') {
       g.add(box(w - 1, 8, 0.6, dark('#2a2b2e'), 0, h - 9, z));
     }
@@ -205,13 +219,23 @@ const types = {
     g.add(box(w, plinth, d - 6, dark('#d7d4ce'), 0, 0, -3));
     g.add(box(w, h - plinth - top, d - 2, fm, 0, plinth, -1));
     const n = o.units ?? Math.max(1, Math.round(w / 60));
-    for (let i = 1; i < n; i++) g.add(box(0.6, h - plinth - top - 2, 0.6, dark('#c9c6c0'), -w / 2 + (w * i) / n, plinth + 1, d / 2));
+    const lineM = dark('#c9c6c0');
+    for (let i = 1; i < n; i++) g.add(box(0.6, h - plinth - top - 2, 0.6, lineM, -w / 2 + (w * i) / n, plinth + 1, d / 2));
+    const rows = o.rows ?? 1, fh = h - plinth - top - 4;
+    for (let k = 1; k < rows; k++) g.add(box(w, 0.6, 0.6, lineM, 0, plinth + (fh * k) / rows, d / 2));
+    g.add(box(w, 2.5, 0.6, dark('#9a9893'), 0, h - top - 4, d / 2)); // gorge de prise (façades sans poignée)
     g.add(box(w, top, d, mat(o.topColor ?? '#4a4d52', { roughness: 0.6 }), 0, h - top));
     if (o.sink != null) {
       g.add(box(50, 0.4, 40, dark('#2b2c2f'), o.sink, h, 0));
       g.add(cyl(1.4, 28, dark('#222'), o.sink, h, -d / 2 + 8));
     }
-    if (o.hob != null) g.add(box(58, 0.6, 50, mat('#0d0d0e', { roughness: 0.15 }), o.hob, h, 0));
+    if (o.hob != null) {
+      g.add(box(58, 0.6, 50, mat('#0d0d0e', { roughness: 0.15 }), o.hob, h, 0));
+      for (const [dx, dz, rr] of [[-14, -11, 9], [14, -11, 7], [-14, 12, 7], [14, 12, 9]]) {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(rr - 0.6, rr, 32), mat('#5a5a5e', { roughness: 0.4 }));
+        ring.rotation.x = -Math.PI / 2; ring.position.set(o.hob + dx, h + 0.7, dz); g.add(ring);
+      }
+    }
     return { body: g, anchorY: h };
   },
 
@@ -305,6 +329,17 @@ const types = {
     const n = o.levels ?? 4;
     for (let i = 1; i <= n; i++) for (let k = 0; k < 6; k++) g.add(rodX(w - 2, 0.4, m, 0, (h * i) / (n + 0.3), -d / 2 + 3 + ((d - 6) * k) / 5));
     if (o.clothColor) g.add(box(w - 6, h * 0.45, 1, mat(o.clothColor, { roughness: 1 }), 0, h * 0.42, 0));
+    return { body: g, anchorY: h };
+  },
+
+  // Caillebotis (dalles bois clipsables) : plaque texturée w × d, épaisseur h.
+  deckTiles(o) {
+    const { w, d, h } = D(o, 120, 90, 2.5);
+    const g = new THREE.Group();
+    g.add(box(w, h - 0.2, d, dark('#3a2a20')));
+    const shape = new THREE.Shape([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const top = new THREE.Mesh(new THREE.ShapeGeometry(shape), floorMaterial({ type: 'deck', color: o.color ?? '#5e4535' }));
+    top.rotation.x = -Math.PI / 2; top.position.y = h; top.receiveShadow = true; g.add(top);
     return { body: g, anchorY: h };
   },
 

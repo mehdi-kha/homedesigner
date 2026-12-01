@@ -9,6 +9,7 @@
     "rooms": [
       {
         "id": "bureau",
+        "surface": {"type": "parquet", "dir": 90},
         "label": "Bureau (Zimmer)",
         "floor": "#d6ccbe",
         "polygon": [
@@ -33,6 +34,7 @@
       },
       {
         "id": "chambre",
+        "surface": {"type": "parquet", "dir": 0},
         "label": "Chambre (Zimmer)",
         "floor": "#d8c3a0",
         "polygon": [
@@ -57,6 +59,7 @@
       },
       {
         "id": "sejour",
+        "surface": {"type": "parquet", "dir": 0},
         "label": "Séjour + cuisine (Wohnküche)",
         "floor": "#d8c3a0",
         "polygon": [
@@ -105,6 +108,7 @@
       },
       {
         "id": "gang",
+        "surface": {"type": "parquet", "dir": 90},
         "label": "Couloir (Gang)",
         "floor": "#d8c3a0",
         "polygon": [
@@ -129,6 +133,7 @@
       },
       {
         "id": "bad",
+        "surface": {"type": "tiles", "size": [60, 60]},
         "label": "Salle de bain (Bad)",
         "floor": "#e4e1db",
         "polygon": [
@@ -153,6 +158,7 @@
       },
       {
         "id": "vr",
+        "surface": {"type": "parquet", "dir": 0},
         "label": "Entrée (VR)",
         "floor": "#d8c3a0",
         "polygon": [
@@ -185,6 +191,7 @@
       },
       {
         "id": "ar",
+        "surface": {"type": "parquet", "dir": 0},
         "label": "Rangement (AR)",
         "floor": "#d8c3a0",
         "polygon": [
@@ -209,6 +216,7 @@
       },
       {
         "id": "wc",
+        "surface": {"type": "tiles", "size": [60, 60]},
         "label": "WC",
         "floor": "#e4e1db",
         "polygon": [
@@ -233,6 +241,7 @@
       },
       {
         "id": "loggia",
+        "surface": {"type": "slabs", "size": [80, 60], "dir": 13},
         "label": "Loggia",
         "floor": "#9d9a94",
         "outdoor": true,
@@ -659,6 +668,7 @@
   },
 
   "room": {
+    "surface": {"type": "parquet", "dir": 90},
     "width": 245,
     "lengthShort": 456,
     "lengthLong": 507,
@@ -1151,16 +1161,18 @@
         {"id": "armoire", "label": "Armoire IKEA Pax, portes miroir", "type": "wardrobe", "room": "chambre", "dims": {"w": 200, "d": 58, "h": 236}, "position": {"x": 420, "y": 0, "z": 308}, "rotation": 180, "mirror": true, "grid": [2, 4], "gridColor": "#151515", "notes": "Contre le mur sud, à côté de la porte."},
         {"id": "plante-chambre", "label": "Petite plante", "type": "plant", "room": "chambre", "dims": {"w": 40, "d": 40, "h": 70}, "position": {"x": 515, "y": 0, "z": -38}, "rotation": 0, "category": "deco", "color": "#3f6b3a", "potColor": "#e8e4dc", "potDiameter": 22, "potHeight": 20},
         {"id": "ampoule-chambre", "label": "Ampoule (plafonnier)", "type": "pendant", "room": "chambre", "dims": {"w": 10, "d": 10, "h": 16}, "position": {"x": 400, "y": 244, "z": 140}, "rotation": 0, "shape": "bulb", "color": "#f2f2f2"},
-        {"id": "canape", "label": "Canapé beige (3 modules)", "type": "sofa", "room": "sejour", "dims": {"w": 280, "d": 102, "h": 78}, "position": {"x": 813, "y": 0, "z": 30}, "rotation": -90, "color": "#ddd3c3", "seats": 3},
+        {"id": "canape", "label": "Canapé beige (3 modules)", "type": "sofa", "room": "sejour", "dims": {"w": 290, "d": 102, "h": 80}, "position": {"x": 813, "y": 0, "z": 30}, "rotation": -90, "color": "#ddd3c3", "seats": 3, "arms": true, "notes": "Accoudoirs arrondis (photo 12)."},
         {"id": "tapis-salon", "label": "Tapis crème à arches", "type": "rug", "room": "sejour", "dims": {"w": 200, "d": 290, "h": 1.5}, "position": {"x": 690, "y": 0, "z": 30}, "rotation": 0, "color": "#ebe6dc", "pattern": "waves", "patternColor": "#d9d2c4"},
         {"id": "meuble-tv", "label": "Meuble TV noir", "type": "cabinet", "room": "sejour", "dims": {"w": 180, "d": 40, "h": 48}, "position": {"x": 569, "y": 0, "z": 30}, "rotation": 90, "color": "#1f1f1f", "rows": ["ooo"]},
         {"id": "tv", "label": "Téléviseur 65\"", "type": "tv", "parent": "meuble-tv", "dims": {"w": 145, "d": 6, "h": 84}, "position": {"x": 0, "y": 0, "z": -6}, "rotation": 0},
         {"id": "table-appoint", "label": "Table d'appoint fil noir", "type": "cylinder", "room": "sejour", "dims": {"w": 40, "d": 40, "h": 45}, "position": {"x": 592, "y": 0, "z": 150}, "rotation": 0, "category": "deco", "color": "#222222"},
         {"id": "etendoir", "label": "Étendoir à linge", "type": "dryingRack", "room": "sejour", "dims": {"w": 70, "d": 60, "h": 170}, "position": {"x": 645, "y": 0, "z": -125}, "rotation": 13, "clothColor": "#2f8a83", "notes": "Devant la baie (état actuel)."},
-        {"id": "banc-plantes", "label": "Banc à plantes en bois", "type": "shelf", "room": "sejour", "dims": {"w": 90, "d": 30, "h": 45}, "position": {"x": 705, "y": 0, "z": -178}, "rotation": 13, "color": "#c9a77c", "levels": 1},
+        {"id": "banc-plantes", "label": "Banc à plantes en bois", "type": "shelf", "room": "sejour", "dims": {"w": 90, "d": 32, "h": 60}, "position": {"x": 688, "y": 0, "z": -178}, "rotation": 13, "color": "#c9a77c", "levels": 2, "notes": "Banc 2 niveaux sous la baie (photo 12)."},
         {"id": "monstera-salon", "label": "Monstera", "type": "plant", "parent": "banc-plantes", "dims": {"w": 80, "d": 70, "h": 90}, "position": {"x": 0, "y": 0, "z": 0}, "rotation": 0, "category": "deco", "color": "#2f5a32", "potColor": "#f2f0ec"},
+        {"id": "monstera-sol", "label": "Grande monstera (pot blanc)", "type": "plant", "room": "sejour", "dims": {"w": 75, "d": 70, "h": 130}, "position": {"x": 752, "y": 0, "z": -190}, "rotation": 0, "category": "deco", "color": "#2f5a32", "potColor": "#f2f0ec", "potDiameter": 30, "potHeight": 28},
         {"id": "bureau-salon", "label": "Petit bureau en bois", "type": "table", "room": "sejour", "dims": {"w": 70, "d": 45, "h": 74}, "position": {"x": 840, "y": 0, "z": -172}, "rotation": -90, "color": "#c9a77c", "notes": "Coin de la baie, contre le mur est."},
-        {"id": "chaise-bureau-salon", "label": "Chaise pliante noire", "type": "diningChair", "room": "sejour", "dims": {"w": 42, "d": 46, "h": 80}, "position": {"x": 795, "y": 0, "z": -172}, "rotation": 90, "color": "#1d1d1d", "legColor": "#1d1d1d", "folding": true},
+        {"id": "sansevieria-bureau", "label": "Plante (pot terre cuite)", "type": "plant", "parent": "bureau-salon", "dims": {"w": 30, "d": 30, "h": 50}, "position": {"x": 22, "y": 0, "z": -10}, "rotation": 0, "category": "deco", "color": "#4b6b3a", "potColor": "#b8734a", "potDiameter": 14, "potHeight": 12},
+        {"id": "chaise-bureau-salon", "label": "Chaise pliante noire", "type": "diningChair", "room": "sejour", "dims": {"w": 42, "d": 46, "h": 80}, "position": {"x": 800, "y": 0, "z": -172}, "rotation": 90, "color": "#1d1d1d", "legColor": "#1d1d1d", "folding": true},
         {"id": "lampadaire", "label": "Lampadaire noir et laiton", "type": "lamp", "room": "sejour", "dims": {"w": 26, "d": 26, "h": 150}, "position": {"x": 850, "y": 0, "z": -122}, "rotation": 0, "category": "deco", "shape": "drum", "color": "#1d1d1d", "baseColor": "#1d1d1d"},
         {"id": "table-manger", "label": "Table à manger (nappe taupe)", "type": "table", "room": "sejour", "dims": {"w": 140, "d": 80, "h": 75}, "position": {"x": 770, "y": 0, "z": 300}, "rotation": 90, "color": "#9a7b56", "clothColor": "#7a6a5c"},
         {"id": "chaise-1", "label": "Chaise grise", "type": "diningChair", "room": "sejour", "dims": {"w": 45, "d": 50, "h": 88}, "position": {"x": 703, "y": 0, "z": 268}, "rotation": 90},
@@ -1171,14 +1183,14 @@
         {"id": "posters-table", "label": "Posters (triptyque)", "type": "frame", "room": "sejour", "dims": {"w": 75, "d": 2, "h": 75}, "position": {"x": 862, "y": 130, "z": 300}, "rotation": -90, "category": "deco", "color": "#111111", "posterColor": "#1c1c28"},
         {"id": "poster-dijon", "label": "Affiche « Dijon » (posée au sol)", "type": "frame", "room": "sejour", "category": "deco", "dims": {"w": 70, "d": 2, "h": 100}, "position": {"x": 858, "y": 0, "z": 238}, "rotation": -90, "tilt": 10, "color": "#111111", "posterColor": "#f0cdc6", "notes": "Appuyée contre le mur derrière la table (photo 14)."},
         {"id": "frigo", "label": "Réfrigérateur Hisense noir", "type": "appliance", "room": "sejour", "dims": {"w": 60, "d": 66, "h": 200}, "position": {"x": 831, "y": 0, "z": 477}, "rotation": -90, "kind": "fridge"},
-        {"id": "cuisine-est", "label": "Cuisine : plan de cuisson", "type": "counter", "room": "sejour", "dims": {"w": 150, "d": 60, "h": 90}, "position": {"x": 834, "y": 0, "z": 585}, "rotation": -90, "hob": 0, "units": 2},
+        {"id": "cuisine-est", "label": "Cuisine : plan de cuisson", "type": "counter", "room": "sejour", "dims": {"w": 150, "d": 60, "h": 90}, "position": {"x": 834, "y": 0, "z": 585}, "rotation": -90, "hob": 0, "units": 2, "rows": 3, "notes": "Tiroirs, plaque de cuisson, hotte au-dessus (photo 15)."},
         {"id": "hotte", "label": "Hotte inclinée noire", "type": "hood", "room": "sejour", "dims": {"w": 60, "d": 40, "h": 90}, "position": {"x": 844, "y": 150, "z": 585}, "rotation": -90},
         {"id": "cuisine-sud", "label": "Cuisine : évier + lave-vaisselle", "type": "counter", "room": "sejour", "dims": {"w": 203, "d": 60, "h": 90}, "position": {"x": 762, "y": 0, "z": 690}, "rotation": 180, "sink": 8, "units": 3},
-        {"id": "colonne-four", "label": "Colonne four + micro-ondes", "type": "appliance", "room": "sejour", "dims": {"w": 60, "d": 60, "h": 220}, "position": {"x": 631, "y": 0, "z": 690}, "rotation": 180, "kind": "oven", "color": "#f4f3f0"},
+        {"id": "colonne-four", "label": "Colonne four + micro-ondes", "type": "appliance", "room": "sejour", "dims": {"w": 60, "d": 60, "h": 232}, "position": {"x": 631, "y": 0, "z": 690}, "rotation": 180, "kind": "oven", "color": "#f4f3f0"},
         {"id": "hauts-sud", "label": "Meubles hauts", "type": "cabinet", "room": "sejour", "dims": {"w": 203, "d": 35, "h": 75}, "position": {"x": 762, "y": 145, "z": 702}, "rotation": 180, "rows": ["DDD"], "handles": false, "color": "#f4f3f0"},
         {"id": "hauts-est-1", "label": "Meuble haut", "type": "cabinet", "room": "sejour", "dims": {"w": 40, "d": 35, "h": 75}, "position": {"x": 846, "y": 145, "z": 530}, "rotation": -90, "rows": ["D"], "handles": false, "color": "#f4f3f0"},
         {"id": "hauts-est-2", "label": "Meuble haut", "type": "cabinet", "room": "sejour", "dims": {"w": 40, "d": 35, "h": 75}, "position": {"x": 846, "y": 145, "z": 640}, "rotation": -90, "rows": ["D"], "handles": false, "color": "#f4f3f0"},
-        {"id": "etagere-bouilloire", "label": "Meuble blanc à cases (bouilloire, café)", "type": "cabinet", "room": "sejour", "dims": {"w": 80, "d": 40, "h": 110}, "position": {"x": 493, "y": 0, "z": 520}, "rotation": 90, "rows": ["oo", "oo", "oo"]},
+        {"id": "etagere-bouilloire", "label": "Meuble blanc à cases (bouilloire, café)", "type": "cabinet", "room": "sejour", "dims": {"w": 80, "d": 40, "h": 110}, "position": {"x": 493, "y": 0, "z": 520}, "rotation": 90, "rows": ["oo", "oo", "oo"], "legs": 10, "notes": "Meuble à cases blanc sur pieds (photo 9)."},
         {"id": "bouilloire", "label": "Bouilloire", "type": "cylinder", "parent": "etagere-bouilloire", "dims": {"w": 16, "d": 16, "h": 24}, "position": {"x": 15, "y": 0, "z": 0}, "rotation": 0, "category": "deco", "color": "#2b2b2b"},
         {"id": "machine-cafe", "label": "Machine à café", "type": "box", "parent": "etagere-bouilloire", "category": "deco", "dims": {"w": 20, "d": 35, "h": 30}, "position": {"x": -18, "y": 0, "z": 0}, "rotation": 0, "color": "#1d1d1d"},
         {"id": "cadre-dore", "label": "Petit cadre doré (constellation)", "type": "frame", "room": "sejour", "category": "deco", "dims": {"w": 30, "d": 2, "h": 38}, "position": {"x": 474, "y": 140, "z": 520}, "rotation": 90, "color": "#c9a24a", "posterColor": "#1c2333"},
@@ -1199,8 +1211,11 @@
         {"id": "seche-serviettes", "label": "Sèche-serviettes", "type": "towelRadiator", "room": "bad", "dims": {"w": 50, "d": 8, "h": 120}, "position": {"x": 267, "y": 40, "z": 690}, "rotation": 90},
         {"id": "panier-linge", "label": "Meuble panier à linge (bambou)", "type": "box", "room": "bad", "dims": {"w": 80, "d": 35, "h": 85}, "position": {"x": 281, "y": 0, "z": 565}, "rotation": 90, "color": "#d9b98a"},
         {"id": "poubelle-sdb", "label": "Poubelle à pédale", "type": "cylinder", "room": "bad", "dims": {"w": 25, "d": 25, "h": 35}, "position": {"x": 278, "y": 0, "z": 625}, "rotation": 0, "color": "#b9b6b0"},
+        {"id": "tapis-lavabos", "label": "Tapis de bain (lavabos)", "type": "rug", "room": "bad", "dims": {"w": 50, "d": 120, "h": 1.2}, "position": {"x": 400, "y": 0, "z": 628}, "rotation": 0, "color": "#c9b8a0"},
+        {"id": "tapis-baignoire", "label": "Tapis de bain (baignoire)", "type": "rug", "room": "bad", "dims": {"w": 70, "d": 45, "h": 1.2}, "position": {"x": 395, "y": 0, "z": 700}, "rotation": 0, "color": "#c9b8a0"},
         {"id": "ampoule-sdb", "label": "Ampoule (plafonnier)", "type": "pendant", "room": "bad", "dims": {"w": 10, "d": 10, "h": 16}, "position": {"x": 362, "y": 244, "z": 640}, "rotation": 0, "shape": "bulb", "color": "#f2f2f2"},
         {"id": "meuble-chaussures", "label": "Meuble à chaussures IKEA Hemnes", "type": "cabinet", "room": "vr", "dims": {"w": 89, "d": 30, "h": 127}, "position": {"x": 415, "y": 0, "z": 826}, "rotation": 0, "rows": ["d", "f", "f"], "rowHeights": [0.18, 0.41, 0.41], "legs": 8, "knobColor": "#2b2b2b"},
+        {"id": "bac-chaussures", "label": "Bac à chaussures noir", "type": "box", "room": "vr", "dims": {"w": 75, "d": 38, "h": 2}, "position": {"x": 420, "y": 0, "z": 850}, "rotation": 0, "color": "#1e1f22"},
         {"id": "vase-entree", "label": "Vase + herbes séchées", "type": "vase", "parent": "meuble-chaussures", "dims": {"w": 14, "d": 14, "h": 70}, "position": {"x": -25, "y": 0, "z": 0}, "rotation": 0, "category": "deco", "potColor": "#9c968c"},
         {"id": "banc-chaussures", "label": "Banc à chaussures noir", "type": "cabinet", "room": "vr", "dims": {"w": 80, "d": 30, "h": 50}, "position": {"x": 330, "y": 0, "z": 826}, "rotation": 0, "color": "#2a2522", "rows": ["oo"]},
         {"id": "porte-manteau", "label": "Porte-chapeaux mural noir", "type": "box", "room": "vr", "dims": {"w": 60, "d": 26, "h": 6}, "position": {"x": 330, "y": 178, "z": 824}, "rotation": 0, "color": "#1a1a1a"},
@@ -1209,21 +1224,26 @@
         {"id": "ampoule-entree", "label": "Ampoule (plafonnier)", "type": "pendant", "room": "vr", "dims": {"w": 10, "d": 10, "h": 16}, "position": {"x": 430, "y": 244, "z": 890}, "rotation": 0, "shape": "bulb", "color": "#f2f2f2"},
         {"id": "etagere-ar", "label": "Étagère métal galvanisé", "type": "shelf", "room": "ar", "dims": {"w": 100, "d": 45, "h": 190}, "position": {"x": 750, "y": 0, "z": 816}, "rotation": 180, "color": "#b8bcbf", "levels": 5},
         {"id": "chariot", "label": "Chariot de courses", "type": "box", "room": "ar", "dims": {"w": 40, "d": 35, "h": 95}, "position": {"x": 650, "y": 0, "z": 800}, "rotation": 0, "color": "#5a5c60"},
+        {"id": "aspirateur", "label": "Aspirateur balai", "type": "box", "room": "ar", "dims": {"w": 26, "d": 22, "h": 115}, "position": {"x": 690, "y": 0, "z": 822}, "rotation": 0, "color": "#5b3a7a"},
+        {"id": "chaises-pliantes", "label": "Chaises pliantes (rangées)", "type": "box", "room": "ar", "dims": {"w": 45, "d": 12, "h": 85}, "position": {"x": 720, "y": 0, "z": 738}, "rotation": 0, "color": "#1d1d1d", "tilt": 6},
         {"id": "table-repasser", "label": "Table à repasser", "type": "box", "room": "ar", "dims": {"w": 35, "d": 8, "h": 120}, "position": {"x": 800, "y": 0, "z": 738}, "rotation": 0, "color": "#c46b9b", "tilt": 12},
         {"id": "miroir-ar", "label": "Miroir sur pied (appuyé)", "type": "frame", "room": "ar", "dims": {"w": 45, "d": 3, "h": 150}, "position": {"x": 640, "y": 0, "z": 736}, "rotation": 0, "tilt": 8, "color": "#1a1a1a", "posterColor": "#c8d0d3"},
         {"id": "wc", "label": "WC suspendu", "type": "toilet", "room": "wc", "dims": {"w": 37, "d": 54, "h": 40}, "position": {"x": 778, "y": 0, "z": 905}, "rotation": -90},
         {"id": "carrelage-wc", "label": "Carrelage gris (mur du WC)", "type": "box", "room": "wc", "dims": {"w": 115, "d": 1.5, "h": 110}, "position": {"x": 804, "y": 0, "z": 905}, "rotation": -90, "color": "#9aa19d"},
+        {"id": "tapis-wc", "label": "Tapis caillebotis bambou", "type": "box", "room": "wc", "dims": {"w": 45, "d": 60, "h": 1.5}, "position": {"x": 725, "y": 0, "z": 905}, "rotation": 90, "color": "#c9a46e"},
+        {"id": "panier-wc", "label": "Panier tressé", "type": "cylinder", "room": "wc", "dims": {"w": 28, "d": 28, "h": 30}, "position": {"x": 788, "y": 0, "z": 945}, "rotation": 0, "category": "deco", "color": "#a88a5c"},
         {"id": "lave-mains", "label": "Lave-mains + meuble", "type": "washbasin", "room": "wc", "dims": {"w": 45, "d": 30, "h": 82}, "position": {"x": 680, "y": 0, "z": 947}, "rotation": 180, "cabinet": true},
         {"id": "miroir-wc", "label": "Miroir ovale bois", "type": "mirror", "room": "wc", "dims": {"w": 40, "d": 2, "h": 62}, "position": {"x": 680, "y": 115, "z": 961}, "rotation": 180, "category": "deco"},
         {"id": "cadre-singe", "label": "Cadre singe", "type": "frame", "room": "wc", "dims": {"w": 30, "d": 2, "h": 40}, "position": {"x": 650, "y": 145, "z": 850}, "rotation": 0, "category": "deco", "color": "#5a3b28", "posterColor": "#cfe0e6"},
         {"id": "cadre-chien", "label": "Cadre chien", "type": "frame", "room": "wc", "dims": {"w": 30, "d": 2, "h": 40}, "position": {"x": 650, "y": 98, "z": 850}, "rotation": 0, "category": "deco", "color": "#5a3b28", "posterColor": "#cfe0e6"},
-        {"id": "caillebotis", "label": "Dalles bois (caillebotis)", "type": "box", "room": "loggia", "dims": {"w": 190, "d": 140, "h": 2}, "position": {"x": 775, "y": 0, "z": -283}, "rotation": 13, "color": "#5b4334"},
+        {"id": "caillebotis", "label": "Dalles bois (caillebotis)", "type": "deckTiles", "room": "loggia", "dims": {"w": 190, "d": 140, "h": 2.5}, "position": {"x": 775, "y": 0, "z": -283}, "rotation": 13, "color": "#5e4535", "notes": "Dalles bois clipsables à lattes croisées (photos 5-6)."},
         {"id": "table-loggia", "label": "Table de jardin en bois", "type": "table", "room": "loggia", "dims": {"w": 110, "d": 65, "h": 74}, "position": {"x": 770, "y": 2, "z": -318}, "rotation": 13, "color": "#6e5440"},
         {"id": "chaise-loggia-1", "label": "Chaise pliante en bois", "type": "diningChair", "room": "loggia", "dims": {"w": 44, "d": 46, "h": 82}, "position": {"x": 700, "y": 2, "z": -305}, "rotation": 103, "color": "#c08a4e", "legColor": "#c08a4e", "folding": true},
         {"id": "etagere-loggia", "label": "Étagère métal (pots, terreau)", "type": "shelf", "room": "loggia", "dims": {"w": 90, "d": 35, "h": 180}, "position": {"x": 856, "y": 0, "z": -330}, "rotation": -90, "color": "#3c3f44", "levels": 4},
         {"id": "armoire-loggia", "label": "Armoire plastique Keter", "type": "cabinet", "room": "loggia", "dims": {"w": 68, "d": 39, "h": 90}, "position": {"x": 854, "y": 0, "z": -330}, "rotation": -90, "color": "#7d8085", "rows": ["DD"], "knobColor": "#c0392b"},
         {"id": "abri-couvert", "label": "Objet bâché", "type": "box", "room": "loggia", "dims": {"w": 70, "d": 55, "h": 70}, "position": {"x": 110, "y": 0, "z": -95}, "rotation": 13, "color": "#cdb9a8"},
-        {"id": "treillage", "label": "Plante grimpante sur treillage", "type": "plant", "room": "loggia", "dims": {"w": 50, "d": 30, "h": 150}, "position": {"x": 5, "y": 0, "z": -85}, "rotation": 0, "category": "deco", "color": "#3d5a34", "potColor": "#3a3a3a"}
+        {"id": "treillage", "label": "Plante grimpante sur treillage", "type": "plant", "room": "loggia", "dims": {"w": 50, "d": 30, "h": 150}, "position": {"x": 5, "y": 0, "z": -85}, "rotation": 0, "category": "deco", "color": "#3d5a34", "potColor": "#3a3a3a"},
+        {"id": "garde-corps-verre", "label": "Garde-corps : vitrage sombre", "type": "box", "room": "loggia", "dims": {"w": 923, "d": 3, "h": 28}, "position": {"x": 425, "y": 100, "z": -272}, "rotation": 13.66, "color": "#1c1f24", "material": {"opacity": 0.8, "roughness": 0.15}}
       ]
     },
     {

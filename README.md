@@ -109,6 +109,9 @@ Le bureau y garde ses mesures : même x, `z_bureau = 456 - z`.
 - `rooms` : `id`, `label`, `polygon` (`[[x, z], …]`), `floor` (couleur), `outdoor`, `toMeasure`.
 - `walls` : `from`, `to`, `exterior` (épaisseur `exteriorThickness`), `height` (ex. garde-corps 100), `openings`
   (`offset` depuis `from`, `width`, `height`, `sill`, `kind`: `door` | `window`, `leaves`).
+- `rooms[].surface` : revêtement texturé — `{"type": "parquet", "dir": 0}` (chêne 3 frises ; `dir` 0 = lames dans le sens
+  nord-sud, 90 = est-ouest), `{"type": "tiles", "size": [60, 60]}`, `{"type": "slabs", "size": [60, 40], "dir": 13}` ; `color` optionnel.
+  Aussi dans `room` (bureau). Sans `surface` : couleur unie (`floor` / `floorColor`).
 - `rooms[].view` (optionnel) : direction de la caméra `[dx, dz]` quand la pièce est ouverte seule.
 
 **Meubles des autres pièces** : dans les `versions`, comme les objets du bureau, avec `"room": "<id de pièce>"`

@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mat } from './objects.js';
+import { floorMaterial } from './floors.js';
 
 export const V = (x, z, y = 0) => new THREE.Vector3(x, y, -z);
 
@@ -41,7 +42,7 @@ export function buildRoom(room) {
 
   // --- Sol
   const shape = new THREE.Shape([c.A, c.B, c.C, c.D].map(([x, z]) => new THREE.Vector2(x, z)));
-  const floor = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat(room.floorColor ?? '#d6ccbe', { roughness: 0.9 }));
+  const floor = new THREE.Mesh(new THREE.ShapeGeometry(shape), floorMaterial(room.surface) ?? mat(room.floorColor ?? '#d6ccbe', { roughness: 0.9 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   floor.userData.isFloor = true;

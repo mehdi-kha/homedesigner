@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildObject, objectTypes, mat } from './objects.js';
 import './furniture.js';
+import { floorMaterial } from './floors.js';
 import { ensureFresh } from './fresh.js';
 
 const CM = 0.01;
@@ -132,7 +133,7 @@ function buildShell() {
   for (const r of apt.rooms ?? []) {
     if (!Array.isArray(r.polygon) || r.polygon.length < 3) { showError(`apartment.rooms "${r.id}" : polygon invalide`); continue; }
     const shape = new THREE.Shape(r.polygon.map(([x, z]) => new THREE.Vector2(x, -z)));
-    const floor = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat(r.floor ?? '#d8c3a0', { roughness: 0.9 }));
+    const floor = new THREE.Mesh(new THREE.ShapeGeometry(shape), floorMaterial(r.surface) ?? mat(r.floor ?? '#d8c3a0', { roughness: 0.9 }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = r.outdoor ? -2 : 0;
     floor.receiveShadow = true;
