@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d1f22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Bureau 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <div id="hud">
+    <button id="vr-badge" class="badge" hidden>VR</button>
+  </div>
+
+  <div id="loading">Chargement…</div>
+  <div id="error" hidden></div>
+
+  <section id="sheet" class="sheet" hidden>
+    <button class="sheet-close" aria-label="Fermer">✕</button>
+    <div id="sheet-body"></div>
+  </section>
+
+  <section id="views" class="sheet" hidden>
+    <button class="sheet-close" aria-label="Fermer">✕</button>
+    <h2>Points de vue</h2>
+    <div id="views-list" class="list"></div>
+  </section>
+
+  <nav id="bar">
+    <button data-action="orbit" class="active"><span>🧊</span>3D</button>
+    <button data-action="top"><span>📐</span>Plan</button>
+    <button data-action="views"><span>👁</span>Vues</button>
+    <button data-action="desk"><span>↕️</span><b id="desk-label">Assis</b></button>
+    <button data-action="deco"><span>✨</span>Déco</button>
+  </nav>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

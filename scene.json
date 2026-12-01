@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "title": "Mon bureau",
+    "units": "cm",
+    "repere": "x = 0 au mur gauche → 245 au mur droit (en regardant la porte-fenêtre). z = 0 au mur du fond (opposé à la porte-fenêtre) → vers la porte-fenêtre. y = hauteur. rotation en degrés, sens antihoraire vu de dessus ; 0 = face avant tournée vers le mur du fond, 90 = vers la droite (+x), 180 = vers la porte-fenêtre, -90 = vers la gauche."
+  },
+
+  "room": {
+    "width": 245,
+    "lengthShort": 456,
+    "lengthLong": 507,
+    "longSide": "right",
+    "height": 260,
+    "wallThickness": 12,
+    "floorColor": "#d6ccbe",
+    "wallColor": "#efece6",
+    "floorGrid": 50,
+    "toMeasure": ["longSide (quel mur long fait 507 ?)", "height"],
+    "openings": [
+      {
+        "id": "porte",
+        "label": "Porte d'entrée",
+        "wall": "right",
+        "offset": 15,
+        "width": 83,
+        "height": 204,
+        "sill": 0,
+        "kind": "door",
+        "swing": "in",
+        "hinge": "start",
+        "toMeasure": ["offset", "width", "height", "hinge"],
+        "notes": "offset = distance depuis le mur du fond. hinge 'start' = gonds côté mur du fond."
+      },
+      {
+        "id": "porte-fenetre",
+        "label": "Porte-fenêtre",
+        "wall": "window",
+        "offset": 50,
+        "width": 140,
+        "height": 215,
+        "sill": 0,
+        "kind": "window",
+        "swing": "in",
+        "leaves": 2,
+        "toMeasure": ["offset", "width", "height", "leaves"],
+        "notes": "offset = distance le long du mur en biais depuis le coin gauche."
+      }
+    ]
+  },
+
+  "viewpoints": [
+    { "id": "porte", "label": "Depuis la porte", "position": { "x": 232, "y": 160, "z": 56 }, "target": { "x": 60, "y": 110, "z": 380 } },
+    { "id": "assis", "label": "Assis au bureau", "position": { "x": 120, "y": 120, "z": 336 }, "target": { "x": 245, "y": 105, "z": 336 } },
+    { "id": "debout", "label": "Debout au bureau", "position": { "x": 140, "y": 160, "z": 336 }, "target": { "x": 245, "y": 125, "z": 336 } },
+    { "id": "fenetre", "label": "Depuis la fenêtre", "position": { "x": 110, "y": 160, "z": 445 }, "target": { "x": 130, "y": 100, "z": 0 } }
+  ],
+
+  "vrZone": {
+    "label": "Zone VR",
+    "x": 140,
+    "z": 163,
+    "w": 200,
+    "d": 200,
+    "visible": true,
+    "notes": "Zone libre entre le bureau et la porte. Devient rouge si un objet empiète (sauf objets avec \"vrIgnore\": true)."
+  },
+
+  "objects": [
+    {
+      "id": "kallax",
+      "label": "IKEA Kallax 5x5",
+      "type": "kallax",
+      "dims": { "w": 182, "d": 39, "h": 182 },
+      "position": { "x": 20.5, "y": 0, "z": 358 },
+      "rotation": 90,
+      "color": "#f4f4f2",
+      "grid": 5,
+      "notes": "Contre le mur gauche, coin côté porte-fenêtre. Pas de lumière dans les cases (lampe posée dessus OK)."
+    },
+    {
+      "id": "projecteur",
+      "label": "Vidéoprojecteur",
+      "type": "projector",
+      "parent": "kallax",
+      "dims": { "w": 20, "d": 15, "h": 8 },
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "rotation": -90,
+      "color": "#2b2b2b",
+      "notes": "Posé sur le Kallax, projette sur le mur du fond."
+    },
+    {
+      "id": "zone-projection",
+      "label": "Zone de projection",
+      "type": "projection",
+      "source": "projecteur",
+      "dims": { "w": 160, "d": 0, "h": 90 },
+      "position": { "x": 140, "y": 120, "z": 0.6 },
+      "rotation": 180,
+      "color": "#ffffff",
+      "vrIgnore": true,
+      "toMeasure": ["dims", "position"],
+      "notes": "Taille de l'image ≈ 16:9. Dépend de la distance et du zoom du projecteur."
+    },
+    {
+      "id": "ampli-noir",
+      "label": "Ampli guitare (noir, gros)",
+      "type": "amp",
+      "dims": { "w": 55, "d": 28, "h": 45 },
+      "position": { "x": 15, "y": 0, "z": 237 },
+      "rotation": 90,
+      "color": "#1c1c1c",
+      "grilleColor": "#3a3a3a",
+      "toMeasure": ["dims"],
+      "notes": "Contre le Kallax, en bas de la pile."
+    },
+    {
+      "id": "ampli-orange",
+      "label": "Ampli guitare (orange)",
+      "type": "amp",
+      "parent": "ampli-noir",
+      "dims": { "w": 40, "d": 24, "h": 38 },
+      "position": { "x": 0, "y": 0, "z": -2 },
+      "rotation": 0,
+      "color": "#e2731f",
+      "grilleColor": "#2a2a2a",
+      "toMeasure": ["dims"],
+      "notes": "Empilé sur l'ampli noir. (Matériel, pas de la déco : la règle « pas d'orange » ne s'applique qu'à la déco.)"
+    },
+    {
+      "id": "bureau",
+      "label": "Bureau Flexispot E1",
+      "type": "desk",
+      "dims": { "w": 140, "d": 70, "h": 72 },
+      "heights": { "sitting": 72, "standing": 110 },
+      "mode": "sitting",
+      "position": { "x": 200, "y": 0, "z": 336 },
+      "rotation": -90,
+      "color": "#e9e3d8",
+      "legColor": "#2a2a2a",
+      "toMeasure": ["dims.w", "dims.d"],
+      "notes": "Plateau légèrement avancé (≈10 cm) par rapport au mur droit. Hauteur : bouton Assis/Debout."
+    },
+    {
+      "id": "tapis-bureau",
+      "label": "Tapis de bureau XL",
+      "type": "box",
+      "parent": "bureau",
+      "dims": { "w": 100, "d": 45, "h": 0.4 },
+      "position": { "x": 0, "y": 0, "z": 10 },
+      "rotation": 0,
+      "color": "#262626",
+      "notes": ""
+    },
+    {
+      "id": "bras-ecran",
+      "label": "Bras d'écran double",
+      "type": "monitorArm",
+      "parent": "bureau",
+      "dims": { "w": 120, "d": 8, "h": 50 },
+      "position": { "x": 0, "y": 0, "z": -30 },
+      "rotation": 0,
+      "color": "#2a2a2a",
+      "notes": "Pied pince au fond du plateau."
+    },
+    {
+      "id": "ecran-27",
+      "label": "Écran principal 27\"",
+      "type": "monitor",
+      "parent": "bureau",
+      "dims": { "w": 61.4, "d": 2.5, "h": 36.6 },
+      "position": { "x": 0, "y": 13, "z": -22 },
+      "rotation": 0,
+      "color": "#1a1a1a",
+      "notes": "En face, sur le bras."
+    },
+    {
+      "id": "ecran-24",
+      "label": "Dell P2416D 24\"",
+      "type": "monitor",
+      "parent": "bureau",
+      "dims": { "w": 55.7, "d": 2.5, "h": 33.1 },
+      "position": { "x": -57, "y": 13, "z": -15 },
+      "rotation": 28,
+      "color": "#1a1a1a",
+      "notes": "Écran secondaire sur le côté gauche (côté fenêtre), sur le bras."
+    },
+    {
+      "id": "laptop",
+      "label": "PC portable (3e écran)",
+      "type": "laptop",
+      "parent": "bureau",
+      "dims": { "w": 32, "d": 22, "h": 1.6 },
+      "position": { "x": 47, "y": 0, "z": -2 },
+      "rotation": -22,
+      "color": "#9a9ca0",
+      "notes": "Ouvert, sur le côté droit (vu de la chaise)."
+    },
+    {
+      "id": "chaise",
+      "label": "Chaise de bureau",
+      "type": "chair",
+      "dims": { "w": 64, "d": 64, "h": 120 },
+      "seatHeight": 48,
+      "position": { "x": 132, "y": 0, "z": 336 },
+      "rotation": 90,
+      "color": "#2e2e2e",
+      "notes": "Générique pour l'instant."
+    },
+    {
+      "id": "imprimante-3d",
+      "label": "Imprimante 3D (caisson)",
+      "type": "printer",
+      "dims": { "w": 60, "d": 65, "h": 75 },
+      "position": { "x": 213, "y": 0, "z": 450 },
+      "rotation": 0,
+      "color": "#222222",
+      "toMeasure": ["dims", "position.y"],
+      "notes": "Dans l'angle du fond côté fenêtre. Posée au sol ou sur un meuble ? (ajuster position.y)"
+    },
+    {
+      "id": "monstera",
+      "label": "Monstera",
+      "type": "plant",
+      "dims": { "w": 70, "d": 70, "h": 130 },
+      "potDiameter": 34,
+      "potHeight": 32,
+      "position": { "x": 55, "y": 0, "z": 24 },
+      "rotation": 0,
+      "color": "#3f6b3a",
+      "potColor": "#d9d4cc",
+      "notes": "Contre le mur du fond, pas dans un angle."
+    },
+    {
+      "id": "petite-etagere",
+      "label": "Petite étagère",
+      "type": "shelf",
+      "dims": { "w": 80, "d": 30, "h": 90 },
+      "levels": 3,
+      "position": { "x": 16, "y": 0, "z": 100 },
+      "rotation": 90,
+      "color": "#f4f4f2",
+      "toMeasure": ["dims"],
+      "notes": ""
+    },
+
+    {
+      "id": "etageres-figurines",
+      "label": "Étagères murales figurines",
+      "type": "wallShelves",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 80, "d": 15, "h": 64 },
+      "levels": 3,
+      "position": { "x": 8, "y": 110, "z": 100 },
+      "rotation": 90,
+      "color": "#1f1f1f",
+      "notes": "Au-dessus de la petite étagère. Ambiance geek."
+    },
+    {
+      "id": "guitare",
+      "label": "Guitare au mur",
+      "type": "guitar",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 36, "d": 8, "h": 100 },
+      "position": { "x": 5, "y": 95, "z": 183 },
+      "rotation": 90,
+      "color": "#1a1a1a",
+      "notes": "Suspendue au mur gauche, au-dessus des amplis."
+    },
+    {
+      "id": "suspension",
+      "label": "Suspension plafond",
+      "type": "pendant",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 40, "d": 40, "h": 60 },
+      "position": { "x": 120, "y": 200, "z": 400 },
+      "rotation": 0,
+      "color": "#1f1f1f",
+      "notes": "y = bas de l'abat-jour ; h = câble + abat-jour jusqu'au plafond."
+    },
+    {
+      "id": "tapis",
+      "label": "Tapis",
+      "type": "rug",
+      "category": "deco",
+      "visible": true,
+      "vrIgnore": true,
+      "dims": { "w": 140, "d": 200, "h": 1 },
+      "position": { "x": 142, "y": 0, "z": 163 },
+      "rotation": 0,
+      "color": "#8f8a83",
+      "notes": "Sous la zone VR (sert de repère au sol)."
+    },
+    {
+      "id": "cadre-1",
+      "label": "Cadre 50×70",
+      "type": "frame",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 50, "d": 3, "h": 70 },
+      "position": { "x": 243.5, "y": 125, "z": 150 },
+      "rotation": -90,
+      "color": "#111111",
+      "posterColor": "#d9d2c5",
+      "notes": "Cadres noirs (cohérents, pas de bleu ni de vert)."
+    },
+    {
+      "id": "cadre-2",
+      "label": "Cadre 40×50",
+      "type": "frame",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 40, "d": 3, "h": 50 },
+      "position": { "x": 243.5, "y": 135, "z": 212 },
+      "rotation": -90,
+      "color": "#111111",
+      "posterColor": "#c9c1b3",
+      "notes": ""
+    },
+    {
+      "id": "skadis",
+      "label": "Panneau IKEA SKÅDIS 56×56",
+      "type": "pegboard",
+      "category": "deco",
+      "visible": true,
+      "dims": { "w": 56, "d": 2, "h": 56 },
+      "position": { "x": 243, "y": 95, "z": 434 },
+      "rotation": -90,
+      "color": "#1b1b1b",
+      "notes": "À côté du bureau, au-dessus de l'imprimante."
+    }
+  ]
+}
